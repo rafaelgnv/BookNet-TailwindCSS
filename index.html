@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book.Net - Dashboard Tailwind</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Open Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'azul-booknet': '#3b82f6', 
+                        'fundo-cinza': '#f4f6f9', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-fundo-cinza font-sans text-gray-800">
+    <nav class="bg-azul-booknet shadow-md py-4">
+        
+        <div class="max-w-7xl mx-auto px-5 flex justify-between items-center">
+            
+            <a href="index.html" class="text-white text-xl font-bold flex items-center gap-2">
+                <i class="fas fa-book-open"></i> Book.Net
+            </a>
+
+            <ul class="flex gap-6 list-none">
+                <li><a href="index.html" class="text-white font-semibold opacity-100 transition-opacity">Dashboard</a></li>
+                <li><a href="listar-livros.html" class="text-white text-base opacity-80 hover:opacity-100 hover:font-semibold transition-opacity">Livros</a></li>
+                <li><a href="cadastrar-livro.html" class="text-white text-base opacity-80 hover:opacity-100 hover:font-semibold transition-opacity">Novo Livro</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+
+    <main class="max-w-7xl mx-auto px-5 mt-10">
+        
+        <h2 class="text-3xl text-gray-800 mb-6">Painel Administrativo</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            
+            <div class="bg-[#2e8b57] rounded text-white relative overflow-hidden shadow flex flex-col justify-between">
+                
+                <div class="p-5 relative z-10">
+                    <h3 class="text-4xl font-bold">150</h3>
+                    <p class="text-base">Livros Alugados</p>
+                </div>
+                
+                <i class="fas fa-book-reader absolute top-4 right-4 text-6xl text-black opacity-15 z-0 transition-transform duration-300 hover:scale-110"></i>
+                
+                <a href="#" class="block text-center bg-black/10 hover:bg-black/20 py-1 text-sm text-white transition-colors relative z-10">
+                    Mais info <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+
+            <div class="bg-[#d9534f] rounded text-white relative overflow-hidden shadow flex flex-col justify-between">
+                <div class="p-5 relative z-10">
+                    <h3 class="text-4xl font-bold">24</h3>
+                    <p class="text-base">Devoluções Atrasadas</p>
+                </div>
+                <i class="fas fa-exclamation-triangle absolute top-4 right-4 text-6xl text-black opacity-15 z-0 transition-transform duration-300 hover:scale-110"></i>
+                <a href="#" class="block text-center bg-black/10 hover:bg-black/20 py-1 text-sm text-white transition-colors relative z-10">
+                    Mais info <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+
+            <div class="bg-[#5bc0de] rounded text-white relative overflow-hidden shadow flex flex-col justify-between">
+                <div class="p-5 relative z-10">
+                    <h3 class="text-4xl font-bold">850</h3>
+                    <p class="text-base">Clientes Cadastrados</p>
+                </div>
+                <i class="fas fa-users absolute top-4 right-4 text-6xl text-black opacity-15 z-0 transition-transform duration-300 hover:scale-110"></i>
+                <a href="#" class="block text-center bg-black/10 hover:bg-black/20 py-1 text-sm text-white transition-colors relative z-10">
+                    Mais info <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+
+            <div class="bg-[#f0ad4e] rounded text-white relative overflow-hidden shadow flex flex-col justify-between">
+                <div class="p-5 relative z-10">
+                    <h3 class="text-4xl font-bold">12</h3>
+                    <p class="text-base">Reservas Pendentes</p>
+                </div>
+                <i class="fas fa-calendar-check absolute top-4 right-4 text-6xl text-black opacity-15 z-0 transition-transform duration-300 hover:scale-110"></i>
+                <a href="#" class="block text-center bg-black/10 hover:bg-black/20 py-1 text-sm text-white transition-colors relative z-10">
+                    Mais info <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <a href="#" class="flex h-20 bg-white shadow hover:shadow-md hover:-translate-y-1 transition-all duration-200 rounded overflow-hidden">
+                <div class="w-20 bg-[#5bc0de] text-white text-3xl flex items-center justify-center">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="flex-1 flex items-center justify-center font-bold text-[#337ab7] text-sm md:text-base">
+                    CLIENTES
+                </div>
+            </a>
+
+            <a href="cadastrar-livro.html" class="flex h-20 bg-white shadow hover:shadow-md hover:-translate-y-1 transition-all duration-200 rounded overflow-hidden">
+                <div class="w-20 bg-[#5bc0de] text-white text-3xl flex items-center justify-center">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="flex-1 flex items-center justify-center font-bold text-[#337ab7] text-sm md:text-base">
+                    CADASTRAR LIVRO
+                </div>
+            </a>
+
+            <a href="listar-livros.html" class="flex h-20 bg-white shadow hover:shadow-md hover:-translate-y-1 transition-all duration-200 rounded overflow-hidden">
+                <div class="w-20 bg-[#5bc0de] text-white text-3xl flex items-center justify-center">
+                    <i class="fas fa-list"></i>
+                </div>
+                <div class="flex-1 flex items-center justify-center font-bold text-[#337ab7] text-sm md:text-base">
+                    ACERVO
+                </div>
+            </a>
+
+            <a href="#" class="flex h-20 bg-white shadow hover:shadow-md hover:-translate-y-1 transition-all duration-200 rounded overflow-hidden">
+                <div class="w-20 bg-[#5bc0de] text-white text-3xl flex items-center justify-center">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="flex-1 flex items-center justify-center font-bold text-[#337ab7] text-sm md:text-base">
+                    VENDAS
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+</body>
+</html>

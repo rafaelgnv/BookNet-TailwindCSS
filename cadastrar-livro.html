@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Livro - Book.Net Tailwind</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Open Sans"', 'sans-serif'] },
+                    colors: {
+                        'azul-booknet': '#3b82f6',
+                        'fundo-cinza': '#f4f6f9',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-fundo-cinza font-sans text-gray-800">
+
+    <nav class="bg-azul-booknet shadow-md py-4">
+        <div class="max-w-7xl mx-auto px-5 flex justify-between items-center">
+            <a href="index.html" class="text-white text-xl font-bold flex items-center gap-2">
+                <i class="fas fa-book-open"></i> Book.Net
+            </a>
+            <ul class="flex gap-6 list-none">
+                <li><a href="index.html" class="text-white text-base opacity-80 hover:opacity-100 hover:font-semibold transition-opacity">Dashboard</a></li>
+                <li><a href="listar-livros.html" class="text-white text-base opacity-80 hover:opacity-100 hover:font-semibold transition-opacity">Livros</a></li>
+                <li><a href="cadastrar-livro.html" class="text-white font-semibold opacity-100 transition-opacity">Novo Livro</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-5 mt-10 mb-10">
+        
+        <div class="mb-6">
+            <h2 class="text-3xl text-gray-800 mb-1">Cadastro de Novo Livro</h2>
+            <p class="text-gray-500 text-sm">Os campos marcados com <span class="text-red-500 font-bold">*</span> são obrigatórios.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded shadow">
+            
+            <form id="form-livro">
+                
+                <h3 class="text-azul-booknet text-lg font-semibold border-b border-gray-200 pb-2 mb-6">Informações Básicas</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="flex flex-col">
+                        <label for="isbn" class="text-sm font-semibold text-gray-600 mb-2">ISBN <span class="text-red-500">*</span></label>
+                        <input type="text" id="isbn" name="isbn" placeholder="Ex: 978-85-..." required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="titulo" class="text-sm font-semibold text-gray-600 mb-2">Nome do Livro <span class="text-red-500">*</span></label>
+                        <input type="text" id="titulo" name="titulo" required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="autor" class="text-sm font-semibold text-gray-600 mb-2">Autor(es) <span class="text-red-500">*</span></label>
+                        <input type="text" id="autor" name="autor" required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="editora" class="text-sm font-semibold text-gray-600 mb-2">Editora <span class="text-red-500">*</span></label>
+                        <input type="text" id="editora" name="editora" placeholder="Ex: Editora IFMA" required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="flex flex-col">
+                        <label for="ano" class="text-sm font-semibold text-gray-600 mb-2">Ano de Publicação <span class="text-red-500">*</span></label>
+                        <input type="number" id="ano" name="ano" min="1900" max="2100" required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="assunto" class="text-sm font-semibold text-gray-600 mb-2">Assunto <span class="text-red-500">*</span></label>
+                        
+                        <select id="assunto" name="assunto" required class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all bg-white">
+                            <option value="" disabled selected>Selecione um assunto...</option>
+                            <option value="Desenvolvimento">Desenvolvimento</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Banco de Dados">Banco de Dados</option>
+                            <option value="Redes">Redes</option>
+                            <option value="Sistemas Operacionais">Sistemas Operacionais</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label for="quantidade" class="text-sm font-semibold text-gray-600 mb-2">Quantidade em Estoque <span class="text-red-500">*</span></label>
+                        <input type="number" id="quantidade" name="quantidade" min="1" required 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+                </div>
+
+                <h3 class="text-azul-booknet text-lg font-semibold border-b border-gray-200 pb-2 mb-6">Classificação e Preços</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    
+                    <div class="flex flex-col">
+                        <label class="text-sm font-semibold text-gray-600 mb-2">Para que serve o livro? <span class="text-red-500">*</span></label>
+                        <div class="flex items-center gap-4 h-full">
+                            <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                                <input type="radio" name="serve_para" value="venda" required class="w-4 h-4 text-azul-booknet focus:ring-azul-booknet"> Venda
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                                <input type="radio" name="serve_para" value="aluguel" class="w-4 h-4 text-azul-booknet focus:ring-azul-booknet"> Aluguel
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                                <input type="radio" name="serve_para" value="ambos" class="w-4 h-4 text-azul-booknet focus:ring-azul-booknet"> Ambos
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <label class="text-sm font-semibold text-gray-600 mb-2">De onde veio? <span class="text-red-500">*</span></label>
+                        <div class="flex items-center gap-4 h-full">
+                            <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                                <input type="radio" name="origem" value="nacional" required class="w-4 h-4 text-azul-booknet focus:ring-azul-booknet"> Nacional
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-gray-700">
+                                <input type="radio" name="origem" value="importado" class="w-4 h-4 text-azul-booknet focus:ring-azul-booknet"> Importado
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="flex flex-col">
+                        <label for="preco-venda" class="text-sm font-semibold text-gray-600 mb-2">Preço de Venda (R$)</label>
+                        <input type="number" id="preco-venda" name="preco_venda" step="0.01" placeholder="Opcional" 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+                    <div class="flex flex-col">
+                        <label for="preco-aluguel" class="text-sm font-semibold text-gray-600 mb-2">Preço de Aluguel (R$)</label>
+                        <input type="number" id="preco-aluguel" name="preco_aluguel" step="0.01" placeholder="Opcional" 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+                    <div class="flex flex-col">
+                        <label for="taxa-renovacao" class="text-sm font-semibold text-gray-600 mb-2">Taxa de Renovação (R$)</label>
+                        <input type="number" id="taxa-renovacao" name="taxa_renovacao" step="0.01" placeholder="Opcional" 
+                               class="px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-azul-booknet focus:ring-4 focus:ring-azul-booknet/20 transition-all">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 mt-8 pt-4 border-t border-gray-100">
+                    <button type="reset" class="px-6 py-2 bg-gray-100 text-gray-700 font-semibold rounded border border-gray-300 hover:bg-gray-200 transition-colors">
+                        Limpar tudo
+                    </button>
+                    <button type="submit" id="btn-salvar" class="px-6 py-2 bg-azul-booknet text-white font-semibold rounded hover:bg-blue-700 transition-colors flex items-center gap-2">
+                        <i class="fas fa-save"></i> Gravar Livro
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
